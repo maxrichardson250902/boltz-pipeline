@@ -1,0 +1,14 @@
+# Processed and output files — never commit these
+inbox/
+results/
+logs/
+*.db
+
+# Environment
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/

@@ -1,0 +1,17 @@
+# Copy to .env — source this before running, or set these in your shell
+
+# ── Folders ────────────────────────────────────────────────────────────────
+BOLTZ_INBOX=/path/to/copyparty/inbox      # drop FASTA files here
+BOLTZ_RESULTS=/path/to/copyparty/results  # predictions land here
+BOLTZ_LOGS=/home/max/boltz-pipeline/logs
+
+# ── 3090 PC ────────────────────────────────────────────────────────────────
+PC_MAC=AA:BB:CC:DD:EE:FF
+PC_IP=192.168.1.100
+PC_USER=max
+PC_SSH_PORT=22
+PC_WORKDIR=/home/max/boltz-jobs
+
+# ── Timeouts ───────────────────────────────────────────────────────────────
+BOOT_TIMEOUT=120
+JOB_TIMEOUT=1800
