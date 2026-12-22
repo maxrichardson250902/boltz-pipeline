@@ -4,9 +4,9 @@ After=network.target
 
 [Service]
 Type=simple
-User=max
-WorkingDirectory=/home/max/boltz-pipeline
-ExecStart=/usr/bin/python3 /home/max/boltz-pipeline/watcher.py
+User=your_username
+WorkingDirectory=/home/your_username/boltz-pipeline
+ExecStart=/usr/bin/python3 /home/your_username/boltz-pipeline/watcher.py
 Restart=on-failure
 RestartSec=10
 

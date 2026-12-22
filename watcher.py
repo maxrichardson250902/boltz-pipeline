@@ -3,12 +3,12 @@
 boltz-pipeline: watches a folder for FASTA files, runs Boltz on the 3090, returns results.
 
 Setup:
-  1. Edit CONFIG below with your actual values
-  2. Run: pip3 install watchdog --break-system-packages
-  3. Set up passwordless SSH to your 3090: ssh-copy-id user@3090-ip
-  4. Install wakeonlan: sudo apt install wakeonlan
-  5. Copy this file to ~/boltz-pipeline/watcher.py
-  6. Install the systemd service (see boltz-watcher.service)
+ 1. Edit CONFIG below with your actual values
+ 2. Run: pip3 install watchdog --break-system-packages
+ 3. Set up passwordless SSH to your 3090: ssh-copy-id user@3090-ip
+ 4. Install wakeonlan: sudo apt install wakeonlan
+ 5. Copy this file to ~/boltz-pipeline/watcher.py
+ 6. Install the systemd service (see boltz-watcher.service)
 """
 
 import time
@@ -25,28 +25,28 @@ from watchdog.events import FileSystemEventHandler
 
 CONFIG = {
     # Folder to watch for incoming FASTA files (must be accessible via CopyParty)
-    "inbox":        "/path/to/copyparty/inbox",
+    "inbox": "/path/to/copyparty/inbox",
 
     # Folder where results will appear (must be accessible via CopyParty)
-    "results":      "/path/to/copyparty/results",
+    "results": "/path/to/copyparty/results",
 
     # Folder for logs and job state
-    "logs":         "/home/max/boltz-pipeline/logs",
+    "logs": "/home/your_username/boltz-pipeline/logs",
 
     # 3090 PC details
-    "pc_mac":       "AA:BB:CC:DD:EE:FF",   # MAC address for Wake-on-LAN
-    "pc_ip":        "192.168.1.XXX",        # Local IP of 3090 PC
-    "pc_user":      "max",                  # SSH username on 3090
-    "pc_ssh_port":  22,
+    "pc_mac": "AA:BB:CC:DD:EE:FF", # MAC address for Wake-on-LAN
+    "pc_ip": "192.168.1.XXX", # Local IP of 3090 PC
+    "pc_user": "your_username", # SSH username on 3090
+    "pc_ssh_port": 22,
 
     # Boltz settings on the 3090
-    "boltz_workdir": "/home/max/boltz-jobs", # Working directory on 3090
+    "boltz_workdir": "/home/your_username/boltz-jobs", # Working directory on 3090
 
     # How long to wait for 3090 to boot (seconds)
     "boot_timeout": 120,
 
     # How long to wait for Boltz job (seconds) — 30 min default
-    "job_timeout":  1800,
+    "job_timeout": 1800,
 }
 
 # ── Logging ───────────────────────────────────────────────────────────────────
@@ -119,9 +119,9 @@ def rsync_from(remote_dir, local_dir):
 
 def run_pipeline(fasta_path: Path):
     """Full pipeline: wake → transfer → predict → retrieve → notify."""
-    job_id   = datetime.now().strftime("%Y%m%d_%H%M%S") + "_" + fasta_path.stem
-    results  = Path(CONFIG["results"]) / job_id
-    remote   = f"{CONFIG['boltz_workdir']}/{job_id}"
+    job_id = datetime.now().strftime("%Y%m%d_%H%M%S") + "_" + fasta_path.stem
+    results = Path(CONFIG["results"]) / job_id
+    remote = f"{CONFIG['boltz_workdir']}/{job_id}"
     results.mkdir(parents=True, exist_ok=True)
 
     log.info(f"=== Starting job {job_id} for {fasta_path.name} ===")
@@ -209,7 +209,7 @@ if __name__ == "__main__":
 
     log.info(f"Boltz pipeline watcher started.")
     log.info(f"Watching: {inbox}")
-    log.info(f"Results:  {CONFIG['results']}")
+    log.info(f"Results: {CONFIG['results']}")
 
     observer = Observer()
     observer.schedule(FastaHandler(), str(inbox), recursive=False)
@@ -220,4 +220,4 @@ if __name__ == "__main__":
             time.sleep(1)
     except KeyboardInterrupt:
         observer.stop()
-    observer.join()
+        observer.join()
